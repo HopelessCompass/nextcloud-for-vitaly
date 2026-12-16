@@ -8,9 +8,15 @@ docker compose stop
 
 Structure:
 nextcloud-docker/
-|-- Dockerfile (Docker building manifest)
-|-- compose.yaml (Docker Compose building manifest)
-|-- nextcloud.conf (Apache conf)
-|-- php.ini (Additional PHP settings)
-|-- entrypoint.sh (Environment initialization and running Apache)
-|-- README.md (README, kek)
+
+  |-- Dockerfile (Docker building manifest)
+  
+  |-- compose.yaml (Docker Compose building manifest)
+  
+  |-- nextcloud.conf (Apache conf)
+  
+  |-- php.ini (Additional PHP settings)
+  
+  |-- entrypoint.sh (Environment initialization and running Apache)
+  
+  |-- README.md (README, kek)
