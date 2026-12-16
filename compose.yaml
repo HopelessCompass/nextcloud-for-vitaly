@@ -1,0 +1,33 @@
+services:
+  nextcloud:
+    build:
+      context: .
+      args:
+        NEXTCLOUD_VERSION: "34.0.7"
+
+    image: custom-nextcloud:34.0.7
+    container_name: nextcloud
+
+    restart: unless-stopped
+
+    ports:
+      - "127.0.0.1:8080:80"
+
+    volumes:
+      - nextcloud_data:/var/lib/nextcloud/data
+      - nextcloud_config:/var/www/nextcloud/config
+
+    healthcheck:
+      test:
+        - CMD
+        - curl
+        - -fsS
+        - http://127.0.0.1/status.php
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
+
+volumes:
+  nextcloud_data:
+  nextcloud_config:
